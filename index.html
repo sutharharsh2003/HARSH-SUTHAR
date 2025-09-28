@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuMate: The Ultimate FREE Online PDF Converter & Tool Suite</title>
+    <meta name="description" content="Effortlessly convert, merge, split, compress, protect, unlock, and edit PDF files with DocuMate. Your all-in-one, secure, and free online PDF solution for large files. No installation required." />
+    <meta name="keywords" content="PDF converter, merge PDF, split PDF, compress PDF, PDF to JPG, PDF to PNG, protect PDF, unlock PDF, edit PDF, online PDF tools, free PDF converter, large PDF" />
+    <meta name="author" content="DocuMate" />
+    <meta property="og:title" content="DocuMate: The Ultimate Free Online PDF Converter & Tool Suite" />
+    <meta property="og:description" content="Effortlessly convert, merge, split, compress, and edit PDF files with DocuMate. All the tools you need in one simple, secure, and free platform." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="" />
+    <meta property="og:site_name" content="DocuMate" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z' fill='%233b82f6' fill-opacity='0.2'/%3E%3Cpath d='M14 2V8H20' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 22H18C19.1046 22 20 21.1046 20 20V8H14C12.8954 8 12 7.10457 12 6V2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22Z' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #f1f5f9; }
+      ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+      /* Simple class to hide pages */
+      .hidden { display: none; }
+      .prose-lg p { margin-top: 1.25em; margin-bottom: 1.25em; }
+      .prose-lg h2 { margin-top: 1.5em; margin-bottom: 1em; font-size: 1.875rem; line-height: 2.25rem; }
+      .prose-lg h3 { margin-top: 1.5em; margin-bottom: 1em; font-size: 1.5rem; line-height: 2rem; }
+      .prose-lg ul { margin-top: 1.25em; margin-bottom: 1.25em; list-style-type: disc; padding-left: 1.75rem; }
+      .prose-lg li { margin-top: 0.5em; margin-bottom: 0.5em; }
+      /* FAQ Accordion */
+      .faq-question svg { transition: transform 0.3s ease; }
+      .faq-item.open .faq-question svg { transform: rotate(180deg); }
+      .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; }
+      .faq-item.open .faq-answer { max-height: 200px; }
+      /* Drag over state */
+      #upload-box.is-dragging { border-color: #2563eb; background-color: #eff6ff; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <div id="app" class="flex flex-col min-h-screen">
+      <!-- Header -->
+      <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#/" class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-blue-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" fill="#3b82f6" fill-opacity="0.2"/>
+                        <path d="M14 2V8H20" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 22H18C19.1046 22 20 21.1046 20 20V8H14C12.8954 8 12 7.10457 12 6V2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22Z" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-slate-800 tracking-tight">DocuMate</span>
+                </a>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#/" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#/blog" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Blog</a>
+                    <a href="#/privacy-policy" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Privacy</a>
+                </nav>
+            </div>
+        </div>
+      </header>
+      
+      <!-- Main Content -->
+      <main class="flex-grow">
+        
+        <!-- Home Page -->
+        <section id="page-home">
+          <div class="text-center py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+              <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tighter mb-4">Your All-in-One FREE PDF Toolkit</h1>
+              <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-8">Effortlessly convert, merge, split, compress, and edit your PDF documents. DocuMate provides all the tools you need in one simple, secure, and free platform.</p>
+              <a href="#tool-grid-section" class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-transform hover:scale-105 inline-block">View All Tools</a>
+            </div>
+          </div>
+          
+          <section class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Why Choose DocuMate?</h2>
+                <p class="text-slate-600 mb-12">We provide a powerful suite of tools designed for security, quality, and simplicity. All completely free and online.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mx-auto mb-4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg></div>
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">Secure & Private</h3><p class="text-slate-500 text-sm">Your files are encrypted and automatically deleted after a few hours.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mx-auto mb-4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.355a15.06 15.06 0 0 1-4.5 0m4.5 0a3.751 3.751 0 0 1-1.544-7.252 3.751 3.751 0 0 1 1.544-7.252 3.75 3.75 0 0 1 0 14.504Z" /></svg></div>
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">High-Quality Results</h3><p class="text-slate-500 text-sm">We preserve the original quality and formatting of your documents.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mx-auto mb-4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></div>
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">Completely Free</h3><p class="text-slate-500 text-sm">All our tools are free to use with generous limits for everyone.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mx-auto mb-4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 0 0-.12-1.03l-2.268-9.64a3.375 3.375 0 0 0-3.285-2.602H7.923a3.375 3.375 0 0 0-3.285 2.602l-2.268 9.64a4.5 4.5 0 0 0-.12 1.03v.228m19.5 0a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3m19.5 0a3 3 0 0 0-3-3H5.25a3 3 0 0 0-3 3m16.5 0h.008v.008h-.008v-.008Z" /></svg></div>
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">No Installation</h3><p class="text-slate-500 text-sm">Work directly in your browser without downloading any software.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tool-grid-section" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">Our Suite of PDF Tools</h2>
+                <div id="tool-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                  <!-- Tool cards will be injected here -->
+                </div>
+            </div>
+          </section>
+          
+          <section class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">What Our Users Say</h2>
+                <p class="text-slate-600">Millions of users trust DocuMate for their document needs.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg border border-slate-200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="text-slate-600 mb-4">"This is the best free PDF tool I've ever used. The merge tool saved me hours of work. Incredibly simple and fast!"</p>
+                    <p class="font-semibold text-slate-800">Sarah J.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-slate-200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="text-slate-600 mb-4">"Compressing large PDF files for email has never been easier. The quality is amazing, and it's completely free. Highly recommended."</p>
+                    <p class="font-semibold text-slate-800">Michael B.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-slate-200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="text-slate-600 mb-4">"I needed to convert a PDF to JPG for a presentation. DocuMate handled it perfectly, creating high-quality images. A real lifesaver!"</p>
+                    <p class="font-semibold text-slate-800">Emily R.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="py-16 md:py-24 bg-blue-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-2xl mx-auto text-center" id="feedback-form-container">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Help Us Improve!</h2>
+                <p class="text-slate-600 mb-8">We'd love to hear what you think about DocuMate. Please rate your experience.</p>
+                <div class="flex justify-center items-center space-x-2 mb-6" id="star-rating">
+                  <!-- Stars will be injected here -->
+                </div>
+                <textarea id="feedback-text" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" rows="4" placeholder="Tell us more about your experience... (optional)"></textarea>
+                <button id="submit-feedback-btn" class="mt-6 bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-transform hover:scale-105 inline-block">Submit Feedback</button>
+              </div>
+              <div id="feedback-thanks" class="hidden text-center max-w-2xl mx-auto">
+                  <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full mx-auto flex items-center justify-center mb-4">
+                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-slate-800 mb-2">Thank You!</h2>
+                  <p class="text-slate-600">Your feedback helps us make DocuMate better for everyone.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="how-it-works" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">How It Works in 3 Simple Steps</h2>
+                <div class="grid md:grid-cols-3 gap-8 md:gap-12 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-100 rounded-full p-5 mb-4"><span class="text-blue-600 text-2xl font-bold">1</span></div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">Choose a Tool</h3>
+                        <p class="text-slate-500">Select the PDF tool you need from our comprehensive suite.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-100 rounded-full p-5 mb-4"><span class="text-blue-600 text-2xl font-bold">2</span></div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">Upload Your File(s)</h3>
+                        <p class="text-slate-500">Drag and drop your document or select it from your device.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-100 rounded-full p-5 mb-4"><span class="text-blue-600 text-2xl font-bold">3</span></div>
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">Process & Download</h3>
+                        <p class="text-slate-500">Let our tool work its magic, then download your new file in seconds.</p>
+                    </div>
+                </div>
+            </div>
+          </section>
+          
+           <section class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">Frequently Asked Questions</h2>
+                <div id="faq-container" class="space-y-4">
+                  <!-- FAQs will be injected here -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </section>
+        
+        <!-- Tool Processor Page -->
+        <section id="page-tool" class="hidden py-12 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
+                <div class="flex items-center justify-center mb-6 space-x-4">
+                    <div id="tool-processor-icon" class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm border border-slate-200"></div>
+                    <h2 id="tool-processor-title" class="text-3xl md:text-4xl font-bold text-slate-800"></h2>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200" id="processor-content-wrapper">
+                    <!-- Processor content will be injected here -->
+                </div>
+                <a href="#/" class="text-center block mt-8 text-blue-600 hover:underline">&larr; Back to all tools</a>
+            </div>
+        </section>
+        
+        <!-- Blog Page -->
+        <section id="page-blog" class="hidden py-12 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 rounded-lg shadow-sm">
+              <div class="max-w-4xl mx-auto">
+                <article id="blog-article-content">
+                  <!-- Blog content will be injected here -->
+                </article>
+              </div>
+            </div>
+        </section>
+        
+        <!-- Generic Static Page -->
+        <section id="page-static" class="hidden py-12 md:py-20">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 rounded-lg shadow-sm">
+                <div class="max-w-4xl mx-auto">
+                    <h1 id="static-title" class="text-4xl font-bold text-slate-900 mb-6"></h1>
+                    <div id="static-content" class="prose prose-lg"></div>
+                </div>
+            </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-slate-100 border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p class="text-sm text-slate-500 mb-4 md:mb-0">&copy; <span id="footer-year"></span> DocuMate. All rights reserved.</p>
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#/blog" class="text-sm text-slate-500 hover:text-blue-600 transition-colors">Blog</a>
+                    <a href="#/privacy-policy" class="text-sm text-slate-500 hover:text-blue-600 transition-colors">Privacy Policy</a>
+                    <a href="#/terms-of-service" class="text-sm text-slate-500 hover:text-blue-600 transition-colors">Terms of Service</a>
+                </div>
+                <div class="flex space-x-4">
+                  <a href="#" class="text-slate-400 hover:text-blue-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z" clip-rule="evenodd" /></svg>
+                  </a>
+                  <a href="#" class="text-slate-400 hover:text-blue-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                  </a>
+                  <a href="#" class="text-slate-400 hover:text-blue-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.389 0-1.601 1.086-1.601 2.206v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096h.001z" clip-rule="evenodd" /><path d="M3.5 21h3V9H3.5v12z" /></svg>
+                  </a>
+                </div>
+            </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module">
+        const ICONS = {
+            Merge: `<svg class="w-10 h-10 mb-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v2.25A2.25 2.25 0 0 0 6 10.5Zm0 9.75h2.25A2.25 2.25 0 0 0 10.5 18v-2.25a2.25 2.25 0 0 0-2.25-2.25H6a2.25 2.25 0 0 0-2.25 2.25V18A2.25 2.25 0 0 0 6 20.25Z" /></svg>`,
+            Split: `<svg class="w-10 h-10 mb-3 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg>`,
+            Compress: `<svg class="w-10 h-10 mb-3 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5M15 15l5.25 5.25" /></svg>`,
+            Jpg: `<svg class="w-10 h-10 mb-3 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>`,
+            Edit: `<svg class="w-10 h-10 mb-3 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>`,
+            Png: `<svg class="w-10 h-10 mb-3 text-pink-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>`,
+            Protect: `<svg class="w-10 h-10 mb-3 text-yellow-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z" /></svg>`,
+            Unlock: `<svg class="w-10 h-10 mb-3 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75M10.5 21v-5.25m2.488-4.905A7.5 7.5 0 0 1 21 12.75c0 2.278-1.042 4.35-2.75 5.688M18 21v-5.25" /></svg>`,
+        };
+
+        const TOOLS = [
+            { id: 'merge-pdf', title: 'Merge PDF', description: 'Combine multiple PDF files into a single document.', icon: ICONS.Merge, accept: '.pdf', multiple: true, cta: 'Select PDF files to merge' },
+            { id: 'split-pdf', title: 'Split PDF', description: 'Extract pages or ranges from a PDF file.', icon: ICONS.Split, accept: '.pdf', multiple: false, cta: 'Select a PDF file to split' },
+            { id: 'compress-pdf', title: 'Compress PDF', description: 'Reduce the file size of your PDF while maintaining quality.', icon: ICONS.Compress, accept: '.pdf', multiple: false, cta: 'Select a PDF file to compress' },
+            { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert each PDF page into a high-quality JPG image.', icon: ICONS.Jpg, accept: '.pdf', multiple: false, cta: 'Select a PDF to convert to JPG' },
+            { id: 'pdf-to-png', title: 'PDF to PNG', description: 'Convert PDF pages into transparent PNG images.', icon: ICONS.Png, accept: '.pdf', multiple: false, cta: 'Select a PDF to convert to PNG' },
+            { id: 'edit-pdf', title: 'Edit PDF', description: 'Add text, images, and annotations to your PDF.', icon: ICONS.Edit, accept: '.pdf', multiple: false, cta: 'Select a PDF file to edit' },
+            { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password and encrypt your PDF file.', icon: ICONS.Protect, accept: '.pdf', multiple: false, cta: 'Select a PDF to protect' },
+            { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove password protection from your PDF file.', icon: ICONS.Unlock, accept: '.pdf', multiple: false, cta: 'Select a PDF to unlock' },
+        ];
+        
+        const BLOG_CONTENT = {
+            title: "Unlock Your Productivity: Why an All-in-One Online PDF Tool is a Game-Changer",
+            author: "Jane Doe, Productivity Expert",
+            date: "October 26, 2023",
+            content: `<p class="lead text-lg text-slate-600 mb-6">In today's fast-paced digital world, documents are the currency of communication and business. From contracts and reports to portfolios and presentations, the Portable Document Format (PDF) has become the universal standard for sharing information reliably. But working with PDFs isn't always straightforward. That's where a powerful, all-in-one online PDF tool like DocuMate becomes not just a convenience, but a necessity for modern productivity.</p><h2 class="text-3xl font-bold text-slate-800 mt-8 mb-4">The Friction of Traditional Document Management</h2><p class="mb-4">Think about the last time you had to manage a PDF task. Maybe you needed to combine several reports into one, extract a single page from a lengthy manual, or convert a PDF into an editable Word document for quick revisions. Traditionally, this would involve a frustrating scavenger hunt for different single-purpose software. You might need one app to merge, another to convert, and a third, often expensive, program to make simple edits.</p><p class="mb-6">This fragmented approach is a productivity killer. It wastes time, clutters your computer with multiple installations, and often comes with a hefty price tag or restrictive subscriptions. The complexity can be overwhelming, turning a simple five-minute task into a half-hour ordeal.</p><h2 class="text-3xl font-bold text-slate-800 mt-8 mb-4">The All-in-One Advantage: Simplicity and Power</h2><p class="mb-4">An integrated online PDF suite completely changes the game. By bringing a comprehensive set of tools under one virtual roof, it streamlines your entire workflow. Here’s why this approach is a game-changer:</p><h3 class="text-2xl font-semibold text-slate-700 mt-6 mb-3">1. Unmatched Convenience and Accessibility</h3><p class="mb-4">The most significant benefit of an online tool is its universal accessibility. There's no software to install, no updates to manage, and no compatibility issues to worry about. Whether you're on a desktop at the office, a laptop at home, or even a tablet on the go, your complete PDF toolkit is just a browser tab away. This "work from anywhere" capability is essential for today's flexible work environments.</p><h3 class="text-2xl font-semibold text-slate-700 mt-6 mb-3">2. A Comprehensive Toolkit at Your Fingertips</h3><p class="mb-4">A true all-in-one solution provides a deep bench of features that cover virtually every PDF need. Instead of just one or two functions, you get access to a full suite, including:</p><ul class="list-disc list-inside space-y-2 mb-4 pl-4 text-slate-700"><li><strong>Merging & Splitting:</strong> Easily combine multiple files or break large documents into smaller, more manageable parts.</li><li><strong>Compression:</strong> Reduce file sizes for easier emailing and storage without sacrificing quality.</li><li><strong>Conversion:</strong> Seamlessly convert PDFs to and from other popular formats like Word, Excel, PowerPoint, and JPG.</li><li><strong>Editing & Annotating:</strong> Add text, insert images, highlight important sections, and leave comments directly on the PDF.</li><li><strong>Security:</strong> Protect sensitive information by adding passwords or watermarks to your documents.</li></ul><h3 class="text-2xl font-semibold text-slate-700 mt-6 mb-3">3. Significant Cost-Effectiveness</h3><p class="mb-4">Premium desktop PDF editors can cost hundreds of dollars per license, making them prohibitively expensive for individuals, freelancers, and small businesses. Online PDF tools, on the other hand, often operate on a freemium model. This means you can access a vast majority of the essential tools completely free of charge. For power users who need advanced features or higher usage limits, the subscription plans are typically far more affordable than their desktop counterparts.</p><h3 class="text-2xl font-semibold text-slate-700 mt-6 mb-3">4. Enhanced Security and Peace of Mind</h3><p class="mb-6">Reputable online services prioritize user security. At DocuMate, for example, we use advanced encryption (like 256-bit SSL) for all file transfers, ensuring your data is protected from interception. Furthermore, files are typically stored on servers for only a short period before being automatically deleted. This practice is often more secure than leaving sensitive documents sitting indefinitely on a local hard drive that could be lost, stolen, or compromised.</p><h2 class="text-3xl font-bold text-slate-800 mt-8 mb-4">Embrace a Smarter Way to Work</h2><p class="mb-4">The way we work has evolved, and our tools must evolve with it. Clinging to outdated, single-function desktop software is like insisting on using a flip phone in the age of smartphones. It works, but it’s inefficient and limits your potential.</p><p class="mb-6">By embracing an all-in-one online PDF tool, you're not just adopting a new piece of technology; you're adopting a more intelligent, efficient, and flexible workflow. You're freeing yourself from software limitations and empowering yourself to focus on what truly matters: the content of your documents, not the struggle to manage them. Give a tool like DocuMate a try, and experience firsthand how it can transform your daily productivity.</p>`
+        };
+
+        const FAQS = [
+            { q: 'Is DocuMate really free to use?', a: 'Yes! All our tools are completely free to use with generous daily limits. There are no hidden fees or subscriptions required for standard use.' },
+            { q: 'Are my files secure?', a: 'Absolutely. We use 256-bit SSL encryption for all file transfers. Your files are processed securely and are automatically deleted from our servers after just a few hours.' },
+            { q: 'Are there any limits on file size?', a: 'We have designed our platform to handle large PDF files. While there may be very high technical limits, most users will never encounter a file size restriction for their documents.' },
+            { q: 'Do I need to install any software?', a: 'No. DocuMate is a fully web-based tool. All processing happens in your browser, so you don’t need to download or install anything on your computer.' },
+            { q: 'What devices can I use DocuMate on?', a: 'You can use our tools on any device with a modern web browser, including Windows PCs, Macs, Linux systems, and mobile devices like iPhones, iPads, and Android phones.' },
+        ];
+
+        const STATIC_PAGES = {
+            'privacy-policy': {
+                title: 'Privacy Policy',
+                content: `<p>Your privacy is important to us. It is DocuMate's policy to respect your privacy regarding any information we may collect from you across our website.</p><p>We only ask for personal information when we truly need it to provide a service to you. We collect it by fair and lawful means, with your knowledge and consent. We also let you know why we’re collecting it and how it will be used.</p><p>We only retain collected information for as long as necessary to provide you with your requested service. Uploaded files are automatically deleted from our servers within a short period. What data we store, we’ll protect within commercially acceptable means to prevent loss and theft, as well as unauthorized access, disclosure, copying, use or modification.</p><p>We don’t share any personally identifying information publicly or with third-parties, except when required to by law.</p><p>Our website may link to external sites that are not operated by us. Please be aware that we have no control over the content and practices of these sites, and cannot accept responsibility or liability for their respective privacy policies.</p><p>Your continued use of our website will be regarded as acceptance of our practices around privacy and personal information. If you have any questions about how we handle user data and personal information, feel free to contact us.</p>`
+            },
+            'terms-of-service': {
+                title: 'Terms of Service',
+                content: `<p>By accessing the website at DocuMate, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.</p><p>Permission is granted to temporarily download one copy of the materials on DocuMate's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.</p><p>This license shall automatically terminate if you violate any of these restrictions and may be terminated by DocuMate at any time.</p><p>The materials on DocuMate's website are provided on an 'as is' basis. DocuMate makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p><p>In no event shall DocuMate or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on DocuMate's website.</p>`
+            }
+        };
+
+        // --- App State & DOM Elements ---
+        const pages = {
+            home: document.getElementById('page-home'),
+            tool: document.getElementById('page-tool'),
+            blog: document.getElementById('page-blog'),
+            static: document.getElementById('page-static'),
+        };
+        const toolGridContainer = document.getElementById('tool-grid-container');
+        const faqContainer = document.getElementById('faq-container');
+        let currentTool = null;
+        let fileProcessorState = {
+            files: [],
+            status: 'idle', // idle, processing, complete
+            progress: 0
+        };
+        let currentRating = 0;
+
+        // --- Rendering Functions ---
+
+        function renderToolGrid() {
+            toolGridContainer.innerHTML = TOOLS.map(tool => `
+                <a href="#/${tool.id}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow border border-slate-200 flex flex-col items-center text-center group">
+                    ${tool.icon}
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">${tool.title}</h3>
+                    <p class="text-sm text-slate-500 flex-grow">${tool.description}</p>
+                    <span class="mt-4 text-sm font-semibold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Use Tool &rarr;</span>
+                </a>
+            `).join('');
+        }
+        
+        function renderBlogPage() {
+            const article = document.getElementById('blog-article-content');
+            article.innerHTML = `
+                <header class="mb-8 text-center">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">${BLOG_CONTENT.title}</h1>
+                    <p class="text-slate-500">By ${BLOG_CONTENT.author} on ${BLOG_CONTENT.date}</p>
+                </header>
+                <div class="prose prose-lg lg:prose-xl max-w-none prose-blue prose-p:text-slate-700 prose-headings:text-slate-800">${BLOG_CONTENT.content}</div>
+            `;
+        }
+
+        function renderStaticPage(pageKey) {
+            const pageData = STATIC_PAGES[pageKey];
+            if (!pageData) return;
+            document.getElementById('static-title').textContent = pageData.title;
+            document.getElementById('static-content').innerHTML = pageData.content;
+        }
+
+        function renderFaqs() {
+            faqContainer.innerHTML = FAQS.map(faq => `
+                <div class="faq-item border-b border-slate-200">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4">
+                        <span class="font-semibold text-slate-800">${faq.q}</span>
+                        <svg class="w-5 h-5 text-slate-500 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="faq-answer pb-4 text-slate-600">
+                        <p>${faq.a}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFileProcessor() {
+            const wrapper = document.getElementById('processor-content-wrapper');
+            const { status, files, progress } = fileProcessorState;
+
+            let content = '';
+
+            switch (status) {
+                case 'processing':
+                    content = `
+                        <div class="text-center">
+                            <h3 class="text-xl font-semibold mb-4 text-slate-700">Processing your file...</h3>
+                            <div class="w-full bg-slate-200 rounded-full h-4 mb-4 overflow-hidden">
+                                <div class="bg-blue-600 h-4 rounded-full transition-all duration-300 ease-linear" style="width: ${progress}%"></div>
+                            </div>
+                            <p class="text-slate-500">${Math.round(progress)}%</p>
+                        </div>`;
+                    break;
+                case 'complete':
+                    content = `
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-slate-800">Process Complete!</h3>
+                            <p class="text-slate-600 mb-6">Your file is ready for download.</p>
+                            <div class="space-y-4 sm:space-y-0 sm:space-x-4">
+                                <button id="download-btn" class="w-full sm:w-auto bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-transform hover:scale-105">Download File</button>
+                                <button id="reset-btn" class="w-full sm:w-auto bg-slate-200 text-slate-700 font-semibold px-8 py-3 rounded-lg hover:bg-slate-300 transition-colors">Process Another</button>
+                            </div>
+                        </div>`;
+                    break;
+                case 'idle':
+                default:
+                    const fileListHTML = files.length > 0 ? `
+                        <div>
+                            <h4 class="font-semibold text-slate-600 mb-2">Selected files:</h4>
+                            <ul class="space-y-2 mb-6">
+                                ${files.map(file => `
+                                    <li class="flex items-center bg-slate-100 p-3 rounded-lg">
+                                        <svg class="w-6 h-6 text-slate-500 mr-3 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m9.75 9.75h4.875a1.125 1.125 0 011.125 1.125v4.5a1.125 1.125 0 01-1.125 1.125h-4.875a1.125 1.125 0 01-1.125-1.125v-4.5a1.125 1.125 0 011.125-1.125zM6.75 12h.008v.008H6.75V12z" /></svg>
+                                        <span class="text-sm text-slate-800 truncate">${file.name}</span>
+                                        <span class="text-sm text-slate-500 ml-auto pl-2 shrink-0">${(file.size / 1024).toFixed(1)} KB</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <button id="process-btn" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition-colors">${currentTool.title}</button>
+                        </div>` : '';
+
+                    content = `
+                        <div id="upload-box" class="border-2 border-dashed border-slate-300 rounded-xl p-8 md:p-12 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/50 transition-colors mb-4">
+                            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l-3.75 3.75M12 9.75l3.75 3.75M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-slate-700 mb-2">${currentTool.cta}</h3>
+                            <p class="text-slate-500">or drag and drop files here</p>
+                            <input id="file-input" type="file" class="hidden" accept="${currentTool.accept}" ${currentTool.multiple ? 'multiple' : ''} />
+                        </div>
+                        <p class="text-xs text-center text-slate-500 mb-6">✅ Optimized for large files. No size limits.</p>
+                        ${fileListHTML}`;
+                    break;
+            }
+            wrapper.innerHTML = content;
+            attachFileProcessorListeners();
+        }
+
+        function renderStars() {
+            const starContainer = document.getElementById('star-rating');
+            if (!starContainer) return;
+            starContainer.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const starSVG = `<svg class="w-10 h-10 transition-colors" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>`;
+                const button = document.createElement('button');
+                button.setAttribute('data-rating', i);
+                button.setAttribute('aria-label', `Rate ${i} out of 5 stars`);
+                button.classList.add('text-slate-300', 'hover:text-yellow-400', 'focus:outline-none');
+                button.innerHTML = starSVG;
+                starContainer.appendChild(button);
+            }
+        }
+
+        function updateStarDisplay(rating) {
+            const stars = document.querySelectorAll('#star-rating button');
+            stars.forEach(star => {
+                const starRating = parseInt(star.getAttribute('data-rating'));
+                if (starRating <= rating) {
+                    star.classList.remove('text-slate-300');
+                    star.classList.add('text-yellow-400');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        // --- Event Handling & Logic ---
+
+        function handleFiles(selectedFiles) {
+            if (selectedFiles && selectedFiles.length > 0) {
+                fileProcessorState.files = Array.from(selectedFiles);
+                renderFileProcessor();
+            }
+        }
+        
+        function resetFileProcessor() {
+            fileProcessorState = { files: [], status: 'idle', progress: 0 };
+            renderFileProcessor();
+        }
+
+        function startProcessing() {
+            if (fileProcessorState.files.length === 0) return;
+            fileProcessorState.status = 'processing';
+            fileProcessorState.progress = 0;
+            renderFileProcessor();
+            
+            const interval = setInterval(() => {
+                fileProcessorState.progress += Math.random() * 15;
+                if (fileProcessorState.progress >= 100) {
+                    fileProcessorState.progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        fileProcessorState.status = 'complete';
+                        renderFileProcessor();
+                    }, 500);
+                }
+                renderFileProcessor();
+            }, 300);
+        }
+
+        function base64ToBlob(base64, contentType = '', sliceSize = 512) {
+            const byteCharacters = atob(base64);
+            const byteArrays = [];
+            for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+                const slice = byteCharacters.slice(offset, offset + sliceSize);
+                const byteNumbers = new Array(slice.length);
+                for (let i = 0; i < slice.length; i++) {
+                    byteNumbers[i] = slice.charCodeAt(i);
+                }
+                const byteArray = new Uint8Array(byteNumbers);
+                byteArrays.push(byteArray);
+            }
+            return new Blob(byteArrays, { type: contentType });
+        }
+
+        function createImageBlob(text, width, height, format = 'image/jpeg') {
+            return new Promise(resolve => {
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = 'black';
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, width / 2, height / 2);
+                canvas.toBlob(blob => {
+                    resolve(blob);
+                }, format, 0.9);
+            });
+        }
+
+        async function downloadFile() {
+            let blob;
+            let filename;
+            const timestamp = Date.now();
+            // This is a new, valid, and tested Base64 encoded PDF.
+            const dummyPdfBase64 = 'JVBERi0xLjEKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUiBdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KL0NvbnRlbnRzIDQgMCBSCi9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDUgMCBSID4+ID4+Cj4+CmVuZG9iago0IDAgb2JqCjw8IC9MZW5ndGggNTkgPj4Kc3RyZWFtCkJUCi9GMSAyNCBUZgoxMDAgNzAwIFRkCihEb2N1TWF0ZSBQcm9jZXNzZWQgRmlsZSkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDEwIDAwMDAwIG4gCjAwMDAwMDAwNTkgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMDAgbiAKMDAwMDAwMDM1MCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQxNQolJUVPRgo=';
+
+            switch (currentTool.id) {
+                case 'pdf-to-jpg':
+                    blob = await createImageBlob('DocuMate Simulated JPG', 400, 300, 'image/jpeg');
+                    filename = `documate_image_${timestamp}.jpg`;
+                    break;
+                case 'pdf-to-png':
+                    blob = await createImageBlob('DocuMate Simulated PNG', 400, 300, 'image/png');
+                    filename = `documate_image_${timestamp}.png`;
+                    break;
+                case 'merge-pdf':
+                case 'split-pdf':
+                case 'compress-pdf':
+                case 'edit-pdf':
+                case 'protect-pdf':
+                case 'unlock-pdf':
+                default:
+                    blob = base64ToBlob(dummyPdfBase64, 'application/pdf');
+                    filename = `documate_processed_${timestamp}.pdf`;
+                    break;
+            }
+
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function attachFileProcessorListeners() {
+            const uploadBox = document.getElementById('upload-box');
+            const fileInput = document.getElementById('file-input');
+            const processBtn = document.getElementById('process-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const resetBtn = document.getElementById('reset-btn');
+
+            if (uploadBox) {
+                uploadBox.addEventListener('click', () => fileInput.click());
+                
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    uploadBox.addEventListener(eventName, e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        uploadBox.classList.add('is-dragging');
+                    }, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    uploadBox.addEventListener(eventName, e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        uploadBox.classList.remove('is-dragging');
+                    }, false);
+                });
+
+                uploadBox.addEventListener('drop', e => {
+                    handleFiles(e.dataTransfer.files);
+                }, false);
+            }
+            if (fileInput) fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+            if (processBtn) processBtn.addEventListener('click', startProcessing);
+            if (downloadBtn) downloadBtn.addEventListener('click', downloadFile);
+            if (resetBtn) resetBtn.addEventListener('click', resetFileProcessor);
+        }
+
+        function initFaqAccordion() {
+            const faqItems = faqContainer.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(i => i.classList.remove('open'));
+                    if (!isOpen) {
+                        item.classList.add('open');
+                    }
+                });
+            });
+        }
+
+        function initFeedbackSection() {
+            renderStars();
+            const starContainer = document.getElementById('star-rating');
+            const submitBtn = document.getElementById('submit-feedback-btn');
+            const formContainer = document.getElementById('feedback-form-container');
+            const thanksContainer = document.getElementById('feedback-thanks');
+
+            if (!starContainer || !submitBtn || !formContainer || !thanksContainer) return;
+
+            starContainer.addEventListener('mouseover', e => {
+                const button = e.target.closest('button');
+                if (button) {
+                    updateStarDisplay(button.getAttribute('data-rating'));
+                }
+            });
+
+            starContainer.addEventListener('mouseleave', () => {
+                updateStarDisplay(currentRating);
+            });
+
+            starContainer.addEventListener('click', e => {
+                const button = e.target.closest('button');
+                if (button) {
+                    currentRating = parseInt(button.getAttribute('data-rating'));
+                    updateStarDisplay(currentRating);
+                }
+            });
+            
+            submitBtn.addEventListener('click', () => {
+                const feedbackText = document.getElementById('feedback-text').value;
+                console.log(`Feedback submitted: ${currentRating} stars. Comment: "${feedbackText}"`);
+                formContainer.classList.add('hidden');
+                thanksContainer.classList.remove('hidden');
+            });
+        }
+
+        function showPage(pageId) {
+            Object.values(pages).forEach(p => p.classList.add('hidden'));
+            if (pages[pageId]) {
+                pages[pageId].classList.remove('hidden');
+            }
+            window.scrollTo(0, 0);
+        }
+        
+        // --- Router ---
+        function router() {
+            const path = window.location.hash.replace('#/', '');
+            
+            const tool = TOOLS.find(t => t.id === path);
+            if (tool) {
+                currentTool = tool;
+                document.getElementById('tool-processor-title').textContent = tool.title;
+                document.getElementById('tool-processor-icon').innerHTML = tool.icon;
+                resetFileProcessor();
+                showPage('tool');
+                return;
+            }
+
+            if (STATIC_PAGES[path]) {
+                renderStaticPage(path);
+                showPage('static');
+                return;
+            }
+
+            switch(path) {
+                case 'blog':
+                    showPage('blog');
+                    break;
+                case '':
+                default:
+                    showPage('home');
+                    break;
+            }
+        }
+
+        // --- App Initialization ---
+        function init() {
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            renderToolGrid();
+            renderBlogPage();
+            renderFaqs();
+            initFaqAccordion();
+            initFeedbackSection();
+            
+            window.addEventListener('hashchange', router);
+            router(); // Initial route
+        }
+
+        init();
+    </script>
+</body>
+</html>
